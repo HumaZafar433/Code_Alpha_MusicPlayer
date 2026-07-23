@@ -1,0 +1,120 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wavelength — Music Player</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><i class="fa-solid fa-wave-square"></i></div>
+        <span>Wavelength</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark / light mode">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+    </header>
+
+    <main class="layout">
+
+      <!-- Player Card -->
+      <section class="player-card">
+
+        <div class="disc-wrap">
+          <div class="equalizer" id="equalizer">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="disc" id="disc">
+            <img id="cover" src="images/cover1.svg" alt="Album cover">
+            <div class="disc-hole"></div>
+          </div>
+        </div>
+
+        <div class="track-info">
+          <h2 id="songTitle">Song title</h2>
+          <p id="songArtist">Artist name</p>
+        </div>
+
+        <div class="progress-section">
+          <span class="time" id="currentTime">0:00</span>
+          <input type="range" id="progressBar" class="progress-bar" value="0" min="0" max="100" step="0.1">
+          <span class="time" id="durationTime">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="ctrl-btn" id="shuffleBtn" title="Shuffle">
+            <i class="fa-solid fa-shuffle"></i>
+          </button>
+          <button class="ctrl-btn" id="prevBtn" title="Previous (←)">
+            <i class="fa-solid fa-backward-step"></i>
+          </button>
+          <button class="ctrl-btn play-btn" id="playBtn" title="Play / Pause (Space)">
+            <i class="fa-solid fa-play" id="playIcon"></i>
+          </button>
+          <button class="ctrl-btn" id="nextBtn" title="Next (→)">
+            <i class="fa-solid fa-forward-step"></i>
+          </button>
+          <button class="ctrl-btn" id="repeatBtn" title="Repeat">
+            <i class="fa-solid fa-repeat"></i>
+          </button>
+        </div>
+
+        <div class="secondary-controls">
+          <button class="icon-btn" id="favBtn" title="Add to favorites">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+
+          <div class="volume-group">
+            <button class="icon-btn" id="muteBtn" title="Mute / Unmute">
+              <i class="fa-solid fa-volume-high" id="volIcon"></i>
+            </button>
+            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.01" value="0.8">
+          </div>
+
+          <a class="icon-btn" id="downloadBtn" title="Download song" download>
+            <i class="fa-solid fa-download"></i>
+          </a>
+        </div>
+
+      </section>
+      <!-- Playlist -->
+      <section class="playlist-card">
+        <div class="playlist-header">
+          <h3>Playlist</h3>
+          <span class="playlist-count" id="playlistCount">0 songs</span>
+        </div>
+        <ul class="playlist" id="playlist"></ul>
+      </section>
+
+    </main>
+<footer class="footer">
+    Designed & Developed by <span>Huma Zafar</span>
+</footer>
+    <p class="keyboard-hint">
+      <i class="fa-solid fa-keyboard"></i>
+      Space = Play/Pause &nbsp;·&nbsp; ← / → = Previous/Next
+    </p>
+
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
